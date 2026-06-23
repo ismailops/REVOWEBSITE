@@ -5,30 +5,39 @@ import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: {
-    default: "REVŌ | Laptop Diagnosis & System Recovery for Students in Qingdao",
+    default: "REVŌ | Laptop Diagnosis & System Stability for Students, Qingdao",
     template: "%s | REVŌ",
   },
   description:
-    "We diagnose and restore laptop performance for students in Qingdao. Transparent pricing, no repair without approval. ¥20 diagnosis.",
+    "Diagnostic-first laptop service for international students in Qingdao. We find the exact issue before any repair. ¥20 diagnosis. No fix without your approval.",
   keywords: [
-    "laptop repair Qingdao",
-    "laptop repair China student",
-    "laptop overheating fix",
-    "slow laptop fix Windows",
+    "laptop repair Qingdao students",
+    "laptop overheating fix China",
+    "slow laptop fix Windows student",
     "MacBook repair student China",
-    "system optimization service",
+    "laptop diagnosis service",
     "student tech support Qingdao",
-    "laptop diagnosis",
-    "VPN setup China",
+    "VPN setup international students China",
+    "laptop repair near me student",
+    "Qingdao laptop repair English speaking",
+    "university laptop repair service",
+    "Shandong University laptop help",
+    "system stability service",
   ],
   openGraph: {
-    title: "REVŌ | Your laptop should not slow down your life",
+    title: "REVŌ | Diagnostic-first laptop service for students in Qingdao",
     description:
-      "Professional laptop diagnosis and recovery for students in Qingdao. ¥20 diagnosis. Fix only after approval.",
+      "We diagnose your laptop before any repair. ¥20. No fix without your approval. Built by a student for students.",
     url: "https://revo.tech",
     siteName: "REVŌ",
     locale: "en_US",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "REVŌ | Laptop Diagnosis for Students in Qingdao",
+    description:
+      "Diagnostic-first laptop service. ¥20 diagnosis. No fix without your approval.",
   },
   robots: {
     index: true,
@@ -40,73 +49,113 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: "REVŌ",
-  description:
-    "Laptop diagnosis, system repair, and performance optimization service for students in Qingdao.",
-  url: "https://revo.tech",
-  telephone: "+86-177-6203-6814",
-  priceRange: "¥20–¥180",
-  areaServed: ["Qingdao", "Shandong"],
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Laptop Repair Services",
-    itemListElement: [
+const schemas = [
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    name: "REVŌ",
+    description:
+      "Diagnostic-first system stability service for international students in Qingdao.",
+    url: "https://revo.tech",
+    telephone: "+86-177-6203-6814",
+    priceRange: "¥20–¥180",
+    areaServed: ["Qingdao", "Shandong"],
+    founder: {
+      "@type": "Person",
+      name: "Ismail Chekrouni",
+    },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Laptop Services",
+      itemListElement: [
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "System Diagnosis",
+            description: "Complete 80-point diagnostic scan and detailed report",
+            price: "20",
+            priceCurrency: "CNY",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Stability Fix",
+            description: "Software optimization, cooling repair, VPN configuration",
+            price: "50",
+            priceCurrency: "CNY",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Emergency Recovery",
+            description: "Full system restoration with 30-day stability guarantee",
+            price: "120",
+            priceCurrency: "CNY",
+          },
+        },
+      ],
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
       {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Laptop Diagnosis",
-          description: "Complete system scan and detailed issue report",
-          price: "20",
-          priceCurrency: "CNY",
+        "@type": "Question",
+        name: "How do I know you won't overcharge me?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "You see the full diagnosis report and pricing before approving any fix. We only charge for work you explicitly approve.",
         },
       },
       {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Software Fix",
-          description: "OS optimization, driver fixes, malware removal",
-          price: "50",
-          priceCurrency: "CNY",
+        "@type": "Question",
+        name: "What if you cannot fix my laptop?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "If we cannot resolve your issue, there is no charge for the diagnosis. We only charge for successful fixes.",
         },
       },
       {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "VPN Setup",
-          description: "Stable VPN configuration for international access",
-          price: "60",
-          priceCurrency: "CNY",
+        "@type": "Question",
+        name: "How long does a diagnosis take?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Most diagnoses take 20–30 minutes. We send you a full report with findings and recommended fixes within the same session.",
         },
       },
       {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Cooling Fix",
-          description: "Thermal paste replacement, fan cleaning, ventilation",
-          price: "80",
-          priceCurrency: "CNY",
+        "@type": "Question",
+        name: "Do I need to bring my laptop to you?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "We operate in Qingdao and can work on your laptop at your location or a nearby meeting point. Contact us to arrange the best option.",
         },
       },
       {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Deep System Recovery",
-          description: "Full system restoration and performance tuning",
-          price: "120",
-          priceCurrency: "CNY",
+        "@type": "Question",
+        name: "Can you fix any laptop brand?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes, we work with all major brands including MacBook, Dell, HP, Lenovo, ASUS, Acer, and Huawei.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Is there a warranty on your work?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Deep system recovery services include a 30-day stability guarantee. If the same issue returns within 30 days, we fix it at no extra cost.",
         },
       },
     ],
   },
-};
+];
 
 export default function RootLayout({
   children,
@@ -121,15 +170,18 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
           rel="stylesheet"
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        {schemas.map((s, i) => (
+          <script
+            key={i}
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }}
+          />
+        ))}
       </head>
-      <body className="min-h-dvh flex flex-col bg-background text-foreground antialiased">
+      <body className="flex min-h-dvh flex-col bg-background text-foreground antialiased">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

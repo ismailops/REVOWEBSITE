@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const navLinks = [
-  { label: "How It Works", href: "#how-it-works" },
+const links = [
+  { label: "Services", href: "#services" },
   { label: "Pricing", href: "#pricing" },
-  { label: "About", href: "#about" },
+  { label: "FAQ", href: "#faq" },
 ];
 
 export default function Header() {
@@ -20,7 +20,7 @@ export default function Header() {
         </a>
 
         <nav className="hidden items-center gap-8 md:flex">
-          {navLinks.map((link) => (
+          {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
@@ -63,7 +63,7 @@ export default function Header() {
             className="fixed inset-0 z-40 flex items-center justify-center bg-black/95 md:hidden"
           >
             <nav className="flex flex-col items-center gap-8">
-              {navLinks.map((link) => (
+              {links.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}

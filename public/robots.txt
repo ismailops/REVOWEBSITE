@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://revo.tech/sitemap.xml

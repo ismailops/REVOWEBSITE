@@ -1,21 +1,25 @@
 import Hero from "@/components/Hero";
 import ProblemAwareness from "@/components/ProblemAwareness";
-import HowItWorks from "@/components/HowItWorks";
+import Services from "@/components/Services";
 import Pricing from "@/components/Pricing";
-import Trust from "@/components/Trust";
-import About from "@/components/About";
-import CTA from "@/components/CTA";
+import Process from "@/components/Process";
+import FAQ from "@/components/FAQ";
+import Testimonials from "@/components/Testimonials";
+import Founder from "@/components/Founder";
+import Contact from "@/components/Contact";
 
 export default function Home() {
   return (
     <>
       <Hero />
       <ProblemAwareness />
-      <HowItWorks />
+      <Services />
       <Pricing />
-      <Trust />
-      <About />
-      <CTA />
+      <Process />
+      <FAQ />
+      <Testimonials />
+      <Founder />
+      <Contact />
     </>
   );
 }

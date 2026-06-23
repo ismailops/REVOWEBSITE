@@ -2,101 +2,58 @@
 
 import ScrollAnimation from "./ScrollAnimation";
 
-const plans = [
-  {
-    name: "Diagnosis",
-    price: "¥20",
-    description: "Complete system scan and detailed report of all issues found.",
-    features: ["80+ diagnostic checks", "Detailed issue report", "Fix recommendations", "No commitment required"],
-  },
-  {
-    name: "Software Fix",
-    price: "¥50–¥80",
-    description: "OS optimization, driver fixes, malware removal, and configuration.",
-    features: ["OS optimization", "Driver updates & fixes", "Malware & bloatware removal", "Performance tuning"],
-    recommended: false,
-  },
-  {
-    name: "VPN Setup",
-    price: "¥60",
-    description: "Stable VPN configuration for secure international access.",
-    features: ["Cross-platform setup", "University network compatible", "Connection stability test", "Ongoing support"],
-    recommended: false,
-  },
-  {
-    name: "Cooling Fix",
-    price: "¥80–¥120",
-    description: "Thermal paste replacement, fan cleaning, and airflow optimization.",
-    features: ["Thermal paste replacement", "Fan & vent cleaning", "Heat sink inspection", "Temperature stress test"],
-    recommended: true,
-  },
-  {
-    name: "Deep Recovery",
-    price: "¥120–¥180",
-    description: "Full system restoration with comprehensive performance tuning.",
-    features: ["Full OS restore or clean install", "Complete driver setup", "Performance benchmarking", "30-day stability guarantee"],
-    recommended: false,
-  },
+const rows = [
+  { service: "System Diagnosis", price: "¥20", note: "One-time scan" },
+  { service: "Software Fix", price: "¥50–¥80", note: "OS, drivers, malware" },
+  { service: "VPN Setup", price: "¥60", note: "Stable configuration" },
+  { service: "Cooling Fix", price: "¥80–¥120", note: "Thermal paste, cleaning" },
+  { service: "Deep System Recovery", price: "¥120–¥180", note: "Full restore + 30-day guarantee" },
 ];
 
 export default function Pricing() {
   return (
     <section id="pricing" className="border-t border-border px-6 py-24 sm:py-32">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-3xl">
         <ScrollAnimation>
-          <h2 className="text-3xl font-light tracking-tight sm:text-4xl">
-            Fixed pricing. No surprises.
+          <span className="text-xs font-medium uppercase tracking-[0.15em] text-muted">
+            Transparent pricing
+          </span>
+          <h2 className="mt-4 text-3xl font-light tracking-tight sm:text-4xl">
+            You see the price before you pay.
           </h2>
-          <p className="mt-3 max-w-lg text-lg text-muted">
-            You see the issue and approve before any payment.
+          <p className="mt-4 text-base leading-relaxed text-muted">
+            Every fix has a clear price range. No hidden fees. No surprises.
+            You approve every charge before we do any work.
           </p>
         </ScrollAnimation>
 
-        <div className="mt-16 grid gap-4 grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-          {plans.map((plan, i) => (
-            <ScrollAnimation key={plan.name} delay={i * 0.08}>
+        <ScrollAnimation delay={0.2}>
+          <div className="mt-12 overflow-hidden rounded-xl border border-border">
+            {rows.map((row, i) => (
               <div
-                className={`relative flex flex-col rounded-xl border p-5 transition-all hover:border-gold-500/30 ${
-                  plan.recommended
-                    ? "border-gold-500/40 bg-gold-500/[0.03]"
-                    : "border-border bg-card"
-                }`}
+                key={row.service}
+                className={`flex items-center justify-between px-6 py-4 sm:px-8 ${
+                  i < rows.length - 1 ? "border-b border-border" : ""
+                } ${i % 2 === 0 ? "bg-card" : "bg-surface/50"}`}
               >
-                {plan.recommended && (
-                  <span className="mb-3 inline-block self-start rounded-full bg-gold-500/10 px-2.5 py-0.5 text-[10px] text-gold-400">
-                    Most common
-                  </span>
-                )}
-                <h3 className="text-xs font-medium uppercase tracking-wider text-muted">
-                  {plan.name}
-                </h3>
-                <p className="mt-2 text-2xl font-light text-foreground">
-                  {plan.price}
-                </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-muted">
-                  {plan.description}
-                </p>
-                <ul className="mt-4 flex-1 space-y-2">
-                  {plan.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2 text-xs text-muted">
-                      <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-gold-500/60" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
+                <div>
+                  <p className="text-sm font-medium text-foreground">{row.service}</p>
+                  <p className="text-xs text-muted">{row.note}</p>
+                </div>
+                <p className="text-lg font-light text-gold-400">{row.price}</p>
               </div>
-            </ScrollAnimation>
-          ))}
-        </div>
+            ))}
+          </div>
+        </ScrollAnimation>
 
-        <ScrollAnimation delay={0.4}>
-          <p className="mt-8 text-center text-xs text-muted">
-            No hidden cost. You approve the fix. We only charge for the work done.
-          </p>
-          <div className="mt-6 text-center">
+        <ScrollAnimation delay={0.3}>
+          <div className="mt-8 text-center">
+            <p className="text-xs text-muted">
+              Diagnosis (¥20) is always the first step. You see the issue before any additional charges.
+            </p>
             <a
               href="#contact"
-              className="inline-flex h-12 items-center justify-center rounded-full border border-white/10 px-8 text-sm text-white/80 transition-all hover:border-white/30 hover:text-white"
+              className="mt-6 inline-flex h-12 items-center justify-center rounded-full border border-white/10 px-8 text-sm text-white/80 transition-all hover:border-white/30 hover:text-white"
             >
               Check Your Laptop
             </a>

@@ -1,78 +1,66 @@
-# REVŌ — Laptop Diagnosis & System Recovery
+# REVŌ — Diagnostic-First System Stability Service
 
-Production website for REVŌ, a laptop diagnosis and system recovery service for international students in China.
+Production website for REVŌ, a diagnostic-first laptop service for international students in Qingdao.
 
 ## Tech Stack
 
-- Next.js 16 (App Router)
+- Next.js 16 (App Router, SSG)
 - TailwindCSS v4
 - Framer Motion (scroll animations)
-- TypeScript
+- Three.js (subtle 3D hero element)
 
 ## Quick Start
 
 ```bash
 npm install
-npm run dev
+npm run dev     # http://localhost:3000
+npm run build   # production build
+npm run lint    # code quality
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+## SEO Architecture
 
-## Build
+| Element | Location |
+|---|---|
+| LocalBusiness schema | `src/app/layout.tsx` |
+| FAQ schema (6 questions) | `src/app/layout.tsx` |
+| OpenGraph + Twitter Cards | `src/app/layout.tsx` |
+| sitemap.xml | `public/sitemap.xml` |
+| robots.txt | `public/robots.txt` |
+| Canonical URL | Metadata in layout |
+| GEO keywords | Metadata + body copy |
 
-```bash
-npm run build
-npm start
+## Page Structure
+
 ```
-
-## Deployment (Vercel)
-
-1. Push to GitHub
-2. Import repo at [vercel.com/new](https://vercel.com/new)
-3. Deploy — zero config required
-
-Set `NEXT_PUBLIC_SITE_URL` in environment if different from default.
+Hero            → Outcome statement, single CTA
+Problem Pain    → 6 relatable pain points
+Services (3)    → Diagnosis / Stability Fix / Emergency Recovery
+Pricing Table   → Transparent rows, diagnosis-first
+Process (3)     → Send > Diagnose > Approve + Fix
+FAQ (6)         → Objection handling
+Testimonials    → 4 student stories + stats
+Founder         → Transparency section
+Contact CTA     → WhatsApp / WeChat / Instagram
+```
 
 ## Contact
 
-WhatsApp: `wa.me/8617762036814`
-WeChat: `IsmailChekrouni`
+- WhatsApp: `wa.me/8617762036814`
+- WeChat: `IsmailChekrouni`
+- Instagram: `@ismail.chekrounii`
 
-## SEO
+## Deployment (Vercel)
 
-- Structured data (LocalBusiness schema) in `src/app/layout.tsx`
-- OpenGraph metadata configured
-- SEO keywords set in layout metadata
-- Robots config allows indexing
-
-## Project Structure
-
-```
-src/
-├── app/
-│   ├── layout.tsx          # Root layout, SEO, schema
-│   ├── page.tsx            # Section assembly
-│   ├── globals.css         # Tailwind v4 theme
-│   └── api/contact/route.ts # Contact endpoint with rate limiting
-└── components/
-    ├── Hero.tsx            # Primary conversion section
-    ├── ThreeScene.tsx      # Subtle 3D wireframe object (Three.js)
-    ├── ProblemAwareness.tsx # Pain point cards
-    ├── HowItWorks.tsx      # 3-step process
-    ├── Pricing.tsx         # Psychology-optimized pricing
-    ├── Trust.tsx           # Testimonials + stats
-    ├── About.tsx           # Founder story
-    ├── CTA.tsx             # Contact form section
-    ├── Header.tsx          # Fixed navigation
-    ├── Footer.tsx          # Site footer
-    └── ScrollAnimation.tsx # Reusable scroll wrapper
+```bash
+git init && git add . && git commit -m "init"
+# Push to GitHub, then import at vercel.com/new
 ```
 
-## Conversion Design
+## Conversion Rules
 
-- No discounts, countdowns, or urgency manipulation
-- Diagnosis is always the first step (¥20)
-- Pricing visible but not dominant
+- No discounts, urgency, countdowns
+- Diagnosis (¥20) is always the entry point
+- Pricing visible, not dominant
 - Every section routes to contact
-- Trust signals throughout
 - Mobile-first responsive

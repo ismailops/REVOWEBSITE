@@ -2,30 +2,30 @@
 
 import ScrollAnimation from "./ScrollAnimation";
 
-const problems = [
+const pains = [
   {
-    title: "Slow before exams",
-    description: "Your laptop lags when you need it most. Deadlines do not wait.",
+    title: "Laptop slows down right before exams",
+    text: "You have deadlines. Your laptop has other plans. Files take forever to open. The system freezes at the worst moment.",
   },
   {
-    title: "Overheating",
-    description: "Fan noise, heat, unexpected shutdowns during study sessions.",
+    title: "Overheating during study sessions",
+    text: "The fan is loud. The bottom is hot. The laptop shuts down unexpectedly in the middle of work.",
   },
   {
-    title: "System crashes",
-    description: "Blue screens, freezes, apps closing without warning.",
+    title: "System crashes with no warning",
+    text: "Blue screens, frozen screens, apps closing for no reason. You lose progress and patience.",
   },
   {
-    title: "VPN & software issues",
-    description: "Connectivity problems, driver conflicts, incompatible updates.",
+    title: "Can't access the websites you need",
+    text: "University portals, research databases, international services. Nothing works, and you don't know why.",
   },
   {
-    title: "Startup failure",
-    description: "Your laptop refuses to turn on. Files are inaccessible.",
+    title: "Laptop won't start",
+    text: "You press the power button. Nothing happens. All your files, all your work — inaccessible.",
   },
   {
-    title: "Battery draining fast",
-    description: "Charged to 100% but dead in under an hour.",
+    title: "Battery dies in under an hour",
+    text: "Fully charged at 100%, dead at 20% in 45 minutes. You cannot work without being plugged in.",
   },
 ];
 
@@ -34,26 +34,28 @@ export default function ProblemAwareness() {
     <section className="border-t border-border px-6 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl">
         <ScrollAnimation>
-          <h2 className="text-3xl font-light tracking-tight sm:text-4xl">
-            The anxiety before exams is bad enough.
+          <span className="text-xs font-medium uppercase tracking-[0.15em] text-muted">
+            The real problem
+          </span>
+          <h2 className="mt-4 text-3xl font-light tracking-tight sm:text-4xl">
+            You need your laptop to work.
+            <br />
+            <span className="font-medium text-foreground">Not a technical explanation.</span>
           </h2>
-          <p className="mt-3 max-w-lg text-lg text-muted">
-            Your laptop should not be another problem on the list.
-          </p>
         </ScrollAnimation>
 
-        <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {problems.map((problem, i) => (
-            <ScrollAnimation key={problem.title} delay={i * 0.08}>
-              <div className="group rounded-xl border border-border bg-card p-6 transition-all hover:border-gold-500/30 hover:bg-surface">
-                <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-full border border-border text-xs text-muted">
+        <div className="mt-16 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+          {pains.map((pain, i) => (
+            <ScrollAnimation key={pain.title} delay={i * 0.06}>
+              <div className="h-full bg-card p-6 sm:p-8">
+                <span className="text-4xl font-light text-gold-500/15">
                   {String(i + 1).padStart(2, "0")}
-                </div>
-                <h3 className="text-base font-medium text-foreground">
-                  {problem.title}
+                </span>
+                <h3 className="mt-3 text-base font-medium text-foreground">
+                  {pain.title}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                  {problem.description}
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  {pain.text}
                 </p>
               </div>
             </ScrollAnimation>
@@ -61,10 +63,13 @@ export default function ProblemAwareness() {
         </div>
 
         <ScrollAnimation delay={0.3}>
-          <div className="mt-16 text-center">
+          <div className="mt-12 text-center">
+            <p className="text-sm text-muted">
+              You do not need to know what is wrong. You need someone who does.
+            </p>
             <a
               href="#contact"
-              className="inline-flex h-12 items-center justify-center rounded-full border border-white/10 px-8 text-sm text-white/80 transition-all hover:border-white/30 hover:text-white"
+              className="mt-4 inline-flex h-12 items-center justify-center rounded-full border border-white/10 px-8 text-sm text-white/80 transition-all hover:border-white/30 hover:text-white"
             >
               Send Your Issue
             </a>

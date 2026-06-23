@@ -7,12 +7,14 @@ export default function Footer() {
             REVŌ
           </p>
           <p className="mt-1 text-xs text-muted">
-            Laptop diagnosis and system recovery for students in Qingdao.
+            Diagnostic-first system stability service.
+            <br />
+            Based in Qingdao. For international students.
           </p>
         </div>
 
         <div className="flex flex-col items-center gap-2 text-xs text-muted md:items-end">
-          <div className="flex gap-4">
+          <div className="flex flex-wrap justify-center gap-x-4 gap-y-1">
             <a
               href="https://wa.me/8617762036814"
               target="_blank"
@@ -21,7 +23,6 @@ export default function Footer() {
             >
               WhatsApp
             </a>
-            <span className="text-muted/40">/</span>
             <a
               href="https://instagram.com/ismail.chekrounii"
               target="_blank"
@@ -30,14 +31,13 @@ export default function Footer() {
             >
               Instagram
             </a>
-            <span className="text-muted/40">/</span>
             <span>WeChat: IsmailChekrouni</span>
           </div>
           <p className="text-xs">
             &copy; {new Date().getFullYear()} REVŌ. All rights reserved.
           </p>
           <p className="text-xs">
-            Your data is never shared. We diagnose, you decide.
+            Diagnosis before payment. Fix only after approval.
           </p>
         </div>
       </div>
